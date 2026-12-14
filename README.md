@@ -20,6 +20,7 @@ go run .        # o laravel serve / air
 | --- | --- |
 | Landing | http://localhost:8000 |
 | Login / admin | http://localhost:8000/login → http://localhost:8000/admin |
+| Cambiar contraseña | http://localhost:8000/admin/password (menú **Contraseña**) |
 
 Credenciales del seeder (cámbialas en producción):
 
