@@ -5,7 +5,6 @@ import (
 
 	laravel "go.laravel.com"
 	"go.laravel.com/date"
-	"go.laravel.com/db"
 	"go.laravel.com/model"
 
 	"app/database/factories"
@@ -57,36 +56,21 @@ func seedSiteSettings(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	if !exists {
-		return model.Create(ctx, &models.SiteSetting{
-			HeroName:        "Camila Vargas",
-			HeroTitle:       "Fotógrafa",
-			HeroTagline:     &tagline,
-			AboutTitle:      "Perfil profesional",
-			AboutBody:       "Soy fotógrafa independiente. Trabajo entre lo documental y lo comercial, con atención al detalle y a la atmósfera de cada encargo. Este texto es de ejemplo: edítalo desde el panel junto con tu retrato.",
-			ContactEmail:    &email,
-			ContactPhone:    &phone,
-			ContactLocation: &location,
-			SocialInstagram: &instagram,
-			SocialLinkedin:  &linkedin,
-		})
+	if exists {
+		return nil
 	}
 
-	setting, err := models.CurrentSiteSetting(ctx)
-	if err != nil {
-		return err
-	}
-
-	return model.Update(ctx, setting, db.Values{
-		"hero_title":       "Fotógrafa",
-		"hero_tagline":     tagline,
-		"about_title":      "Perfil profesional",
-		"about_body":       "Soy fotógrafa independiente. Trabajo entre lo documental y lo comercial, con atención al detalle y a la atmósfera de cada encargo. Este texto es de ejemplo: edítalo desde el panel junto con tu retrato.",
-		"contact_email":    email,
-		"contact_phone":    phone,
-		"contact_location": location,
-		"social_instagram": instagram,
-		"social_linkedin":  linkedin,
+	return model.Create(ctx, &models.SiteSetting{
+		HeroName:        "Camila Vargas",
+		HeroTitle:       "Fotógrafa",
+		HeroTagline:     &tagline,
+		AboutTitle:      "Perfil profesional",
+		AboutBody:       "Soy fotógrafa independiente. Trabajo entre lo documental y lo comercial, con atención al detalle y a la atmósfera de cada encargo. Este texto es de ejemplo: edítalo desde el panel junto con tu retrato.",
+		ContactEmail:    &email,
+		ContactPhone:    &phone,
+		ContactLocation: &location,
+		SocialInstagram: &instagram,
+		SocialLinkedin:  &linkedin,
 	})
 }
 

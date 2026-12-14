@@ -5,11 +5,11 @@ import (
 
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
-	"go.laravel.com/storage"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/media"
 	"app/models"
 )
 
@@ -41,7 +41,7 @@ func Show(r *web.Request) *web.Response {
 
 	settingsOut := settingsProp{SiteSetting: settings}
 	if settings.ProfilePhotoPath != nil && *settings.ProfilePhotoPath != "" {
-		url, urlErr := storage.Use("public").URL(r, *settings.ProfilePhotoPath)
+		url, urlErr := media.URL(r, *settings.ProfilePhotoPath)
 		if urlErr != nil {
 			return web.Fail(urlErr)
 		}
@@ -73,7 +73,7 @@ func Show(r *web.Request) *web.Response {
 			return int(a.ID - b.ID)
 		})
 		for _, photo := range ordered {
-			url, urlErr := storage.Use("public").URL(r, photo.ImagePath)
+			url, urlErr := media.URL(r, photo.ImagePath)
 			if urlErr != nil {
 				return web.Fail(urlErr)
 			}

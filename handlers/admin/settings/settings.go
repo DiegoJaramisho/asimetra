@@ -4,11 +4,11 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
-	"go.laravel.com/storage"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/media"
 	"app/models"
 )
 
@@ -25,7 +25,7 @@ func Edit(r *web.Request) *web.Response {
 
 	out := settingsProp{SiteSetting: settings}
 	if settings.ProfilePhotoPath != nil && *settings.ProfilePhotoPath != "" {
-		url, urlErr := storage.Use("public").URL(r, *settings.ProfilePhotoPath)
+		url, urlErr := media.URL(r, *settings.ProfilePhotoPath)
 		if urlErr != nil {
 			return web.Fail(urlErr)
 		}
@@ -99,15 +99,15 @@ func Update(r *web.Request) *web.Response {
 	}
 
 	if form.ClearPhoto && settings.ProfilePhotoPath != nil {
-		_ = storage.Use("public").Delete(r, *settings.ProfilePhotoPath)
+		_ = media.Delete(r, *settings.ProfilePhotoPath)
 		values["profile_photo_path"] = nil
 	}
 
 	if form.ProfilePhoto != nil {
 		if settings.ProfilePhotoPath != nil {
-			_ = storage.Use("public").Delete(r, *settings.ProfilePhotoPath)
+			_ = media.Delete(r, *settings.ProfilePhotoPath)
 		}
-		path, storeErr := form.ProfilePhoto.Store(r, storage.Use("public"), "profile")
+		path, storeErr := media.Store(r, form.ProfilePhoto, "profile")
 		if storeErr != nil {
 			return web.Fail(storeErr)
 		}

@@ -1,6 +1,8 @@
 package bootstrap
 
 import (
+	"strconv"
+
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
@@ -23,6 +25,7 @@ import (
 
 func Options() laravel.Options {
 	return laravel.Options{
+		Configure: configure,
 		Routes: laravel.Routes{
 			Web:      routes.Web,
 			API:      routes.API,
@@ -30,6 +33,11 @@ func Options() laravel.Options {
 			Health:   "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+			// Render (and similar hosts) terminate TLS at the proxy.
+			if cfg.App.Env == "production" {
+				m.Proxies = []string{"*"}
+			}
+
 			m.Web.Append(auth.Session[models.User]{})
 
 			m.Web.Append(inertia.Middleware{
@@ -50,6 +58,20 @@ func Options() laravel.Options {
 		Jobs:      jobs.All,
 
 		Services: laravel.BuildServices(services.New),
+	}
+}
+
+func configure(cfg *config.Config, env *config.Env) {
+	// Platforms like Render inject PORT; Laravel reads SERVER_PORT unless on Laravel Cloud.
+	if env.String("SERVER_PORT", "") == "" {
+		if port := env.String("PORT", ""); port != "" {
+			if n, err := strconv.Atoi(port); err == nil && n > 0 && n <= 65535 {
+				cfg.Server.Port = n
+			}
+		}
+	}
+	if env.String("SERVER_HOST", "") == "" && (env.String("PORT", "") != "" || env.String("RENDER", "") != "") {
+		cfg.Server.Host = "0.0.0.0"
 	}
 }
 

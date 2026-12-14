@@ -4,11 +4,11 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
-	"go.laravel.com/storage"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/media"
 	"app/models"
 )
 
@@ -32,7 +32,7 @@ type approachProp struct {
 func toPhotos(r *web.Request, photos []models.ApproachPhoto) ([]photoProp, error) {
 	out := make([]photoProp, 0, len(photos))
 	for _, photo := range photos {
-		url, err := storage.Use("public").URL(r, photo.ImagePath)
+		url, err := media.URL(r, photo.ImagePath)
 		if err != nil {
 			return nil, err
 		}
@@ -167,7 +167,7 @@ func StorePhotoHandler(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	path, err := form.Image.Store(r, storage.Use("public"), "approaches/"+approach.Key)
+	path, err := media.Store(r, form.Image, "approaches/"+approach.Key)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -226,7 +226,7 @@ func DestroyPhoto(r *web.Request) *web.Response {
 	}
 
 	approachID := photo.PhotoApproachID
-	_ = storage.Use("public").Delete(r, photo.ImagePath)
+	_ = media.Delete(r, photo.ImagePath)
 
 	if err := model.Delete(r, &photo); err != nil {
 		return web.Fail(err)
