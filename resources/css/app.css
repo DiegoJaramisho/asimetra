@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../storage';
+
+@font-face {
+    font-family: 'Otto Attack';
+    src: url('../fonts/otto-attack/AttackType-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otto Attack';
+    src: url('../fonts/otto-attack/AttackType-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otto Attack';
+    src: url('../fonts/otto-attack/AttackType-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+    --font-display: 'Otto Attack', 'Cormorant Garamond', ui-serif, Georgia, serif;
+    --font-sans: 'Cormorant Garamond', ui-serif, Georgia, serif;
+
+    --color-paper: #faf9f7;
+    --color-ink: #1a1917;
+    --color-mute: #6b6560;
+    --color-line: #e6e2db;
+    --color-soft: #f1eee8;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-paper font-serif text-ink antialiased;
+    }
+}
+
+@layer utilities {
+    .font-display {
+        font-family: var(--font-display);
+        font-weight: 400;
+        letter-spacing: 0.01em;
+    }
+
+    .reveal {
+        animation: reveal-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .reveal-delay-1 {
+        animation-delay: 100ms;
+    }
+
+    .reveal-delay-2 {
+        animation-delay: 200ms;
+    }
+}
+
+@keyframes reveal-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

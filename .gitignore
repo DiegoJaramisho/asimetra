@@ -1,0 +1,50 @@
+*.log
+.DS_Store
+Thumbs.db
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# Tooling
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.vite
+/.vscode
+/.zed
+
+# Binaries
+/app
+/app.exe
+*.exe
+*.test
+
+# Frontend
+/node_modules
+/bootstrap/ssr
+/public/build
+/public/hot
+/public/storage
+
+# Uploads and runtime storage (keep directory placeholders)
+/storage/app/private/*
+!/storage/app/private/.gitignore
+/storage/app/public/*
+!/storage/app/public/.gitignore
+/storage/framework/air
+/storage/framework/air-queue
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
+
+# OS / editor
+*.swp
+*~
