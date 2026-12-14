@@ -12,6 +12,7 @@ import (
 	"app/handlers/admin/dashboard"
 	"app/handlers/admin/experiences"
 	"app/handlers/admin/messages"
+	"app/handlers/admin/password"
 	"app/handlers/admin/settings"
 	"app/handlers/home"
 	"app/handlers/sessions"
@@ -32,6 +33,9 @@ func Web(route *routing.Router, cfg *config.Config) {
 
 		route.Get("/settings", settings.Edit).Name("settings.edit")
 		route.Post("/settings", settings.Update).Name("settings.update")
+
+		route.Get("/password", password.Edit).Name("password.edit")
+		route.Put("/password", password.Update).Name("password.update")
 
 		route.Get("/experiences", experiences.Index).Name("experiences.index")
 		route.Get("/experiences/create", experiences.Create).Name("experiences.create")

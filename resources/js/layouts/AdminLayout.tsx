@@ -10,6 +10,7 @@ type SharedProps = {
 const nav = [
     { href: '/admin', label: 'Panel' },
     { href: '/admin/settings', label: 'Perfil' },
+    { href: '/admin/password', label: 'Contraseña' },
     { href: '/admin/experiences', label: 'Experiencia' },
     { href: '/admin/approaches', label: 'Enfoques' },
     { href: '/admin/messages', label: 'Mensajes' },

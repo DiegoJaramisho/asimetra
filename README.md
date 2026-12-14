@@ -100,7 +100,7 @@ Render inyecta `PORT`; el contenedor y el bootstrap lo leen y escuchan en `0.0.0
 
 1. Abre `https://TU-SERVICIO.onrender.com` (la landing).
 2. Entra a `/login` con `admin@example.com` / `password`.
-3. **Cambia la contraseña del admin** de inmediato (y el correo si quieres).
+3. **Cambia la contraseña del admin** de inmediato: en el panel ve a **Contraseña** (`/admin/password`).
 4. En el panel sube foto de perfil y galerías: deben aparecer en el bucket `portfolio` de Supabase, no en el disco de Render.
 5. Cuando el seed ya corrió una vez, pon `RUN_SEED=false` (o bórralo) para no re-ejecutar seeds en cada reinicio. El seeder no sobrescribe datos existentes, pero es más limpio dejarlo apagado.
 6. Si `RUN_MIGRATE` falló al arrancar, abre el Shell de Render (si está disponible) o un one-off y ejecuta migraciones contra la misma `DATABASE_URL`.
